@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Encuesta: Conectados o Controlados</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f6f8;
+            margin: 0;
+            padding: 0;
+        }
+
+        .container {
+            max-width: 600px;
+            margin: 50px auto;
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+
+        h2 {
+            text-align: center;
+        }
+
+        p {
+            font-weight: bold;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 8px;
+            margin: 10px 0 20px;
+            border-radius: 5px;
+            border: 1px solid #ccc;
+        }
+
+        button {
+            width: 100%;
+            padding: 10px;
+            background-color: #007BFF;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: #0056b3;
+        }
+
+        #resultado {
+            margin-top: 20px;
+            font-weight: bold;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>Encuesta: ¿Conectados o Controlados?</h2>
+
+    <p style="text-align:center;">
+    Esta encuesta tiene como objetivo analizar el uso de la tecnología en la vida diaria 
+    y reflexionar si estamos conectados o controlados por ella.
+    </p>
+
+    <form id="encuesta">
+
+        <p>1. ¿Cuál es tu nombre?</p>
+        <input type="text" id="nombre" required>
+
+        <p>2. ¿Cuántas horas al día usas tu celular?</p>
+        <select id="horas">
+            <option>Menos de 2 horas</option>
+            <option>2 a 5 horas</option>
+            <option>5 a 8 horas</option>
+            <option>Más de 8 horas</option>
+        </select>
+
+        <p>3. ¿Sientes que dependes del uso del celular?</p>
+        <select id="dependencia">
+            <option>Sí</option>
+            <option>No</option>
+            <option>Tal vez</option>
+        </select>
+
+        <p>4. ¿Crees que la tecnología nos controla?</p>
+        <select id="control">
+            <option>Sí</option>
+            <option>No</option>
+            <option>En parte</option>
+        </select>
+
+        <button type="button" onclick="enviar()">Enviar respuestas</button>
+
+    </form>
+
+    <div id="resultado"></div>
+</div>
+
+<script>
+function enviar() {
+    let nombre = document.getElementById("nombre").value;
+    let horas = document.getElementById("horas").value;
+    let dependencia = document.getElementById("dependencia").value;
+    let control = document.getElementById("control").value;
+
+    if(nombre === "") {
+        alert("Por favor, escribe tu nombre.");
+        return;
+    }
+
+    document.getElementById("resultado").innerHTML =
+        "Gracias, " + nombre + ". Tus respuestas han sido registradas correctamente.";
+}
+</script>
+
+</body>
+</html>
